@@ -141,7 +141,7 @@ const BODY = `
 <header class="hero">
   <div class="wrap">
     <h1>Your clusters, clear.<br><span class="dim">Your agents, on the record.</span></h1>
-    <p class="lead">Lumovi is a Kubernetes dashboard with a built-in MCP server. It shows what's wrong first, lets your AI assistant do the work while you approve each change, and keeps a record of everything done.</p>
+    <p class="lead">Lumovi is a Kubernetes dashboard with a built-in MCP server. It shows what's wrong first, lets your AI assistant do the work with each change waiting for you, and keeps a record of everything done.</p>
     <div class="ctas"><a class="btn btn-primary" href="#download">Download for Mac</a><a class="btn btn-quiet" href="#download">Install in your cluster ${icon('arrow-right', 16)}</a></div>
     <p class="note">Free and open source. Also for Windows and Linux.</p>
   </div>
@@ -153,9 +153,9 @@ const BODY = `
 
 <section class="ch"><div class="wrap">
   <div class="head"><h2>What's wrong comes first.<br><span class="dim">Then everything else.</span></h2>
-  <p>Every list sorts by health, so a crash loop is at the top before you go looking for it. A status always has its icon and its word, never colour alone.</p></div>
+  <p>Lists of things with a status put the worst first, so a crash loop is at the top before you go looking for it. Every status in lists and details has its icon and its word, never colour alone.</p></div>
   <div class="big attention rise"><div class="desk-only">${shot({ name: 'overview-attention', alt: 'Needs attention: six objects, worst first, each with its status and why.', box: { x: 270, y: 86, w: 650, h: 420 } })}</div><div class="phone-only">${shot({ name: 'overview-attention', alt: 'Needs attention: objects, worst first, each with its status.', box: { x: 280, y: 130, w: 330, h: 370 } })}</div></div>
-  <div class="facts">${fact('Problems at the top', 'Overview, lists and alerts all sort by health, the same five levels everywhere.')}${fact('Thousands of pods', 'Lists stay as quick with thousands of objects as with a handful.')}${fact('Calm when the cluster isn’t', 'If the connection drops, the last data stays on screen, and Lumovi says so.')}</div>
+  <div class="facts">${fact('Problems at the top', 'The overview, and every list of things with a status, put the worst first. Alerts sort by severity.')}${fact('Thousands of pods', 'Lists of thousands of pods stay smooth.')}${fact('Calm when the cluster isn’t', 'If the connection drops, the last data stays on screen, and Lumovi says so.')}</div>
 </div></section>
 
 <section class="ch room"><div class="wrap">
@@ -171,13 +171,13 @@ const BODY = `
 
 <section class="ch"><div class="wrap">
   <div class="head"><h2>Everything done, on the record.<br><span class="dim">Who, through what, and how it went.</span></h2>
-  <p>Every change and how it was approved. Every shell opened, every log and Secret read, every sign-in. The log is hash-chained, so anyone can check that nothing was taken out.</p></div>
+  <p>Every change and how it was approved. Every shell opened, logs and Secrets read, and sign-ins on a team server. Each entry follows from the one before, so an edit or a gap shows.</p></div>
   <div class="big rise"><div class="desk-only">${shot({ name: 'audit', alt: 'The audit log: what was done through Lumovi, by whom and how it went; one entry open, a restart an AI assistant made as Jane, as she approved it.' })}</div><div class="phone-only">${shot({ name: 'audit', alt: 'One entry of the audit log: a restart an AI assistant made as Jane, who approved it after 18 seconds, with the kubectl that does the same and its reason.', box: { x: 1001, y: 52, w: 439, h: 848 } })}</div></div>
 </div></section>
 
 <section class="ch" style="background:var(--bg-2)"><div class="wrap split">
   <div><h2>Every change shows its kubectl.<br><span class="dim">And checks first.</span></h2>
-  <ul class="checks">${check('Your permissions, checked before you act.')}${check('The cluster’s own dry run before right-sizing and Helm upgrades.')}${check('Undo, where it makes sense.')}${check('In production, deleting asks for the cluster’s name.')}${check('Read-only clusters, until you allow changes.')}</ul></div>
+  <ul class="checks">${check('Your permissions, checked before you act.')}${check('The cluster’s own dry run before right-sizing and Helm upgrades.')}${check('Undo, where it makes sense.')}${check('In production, deleting asks you to type its name.')}${check('Read-only clusters, until you allow changes.')}</ul></div>
   <div class="big rise">${shot({ name: 'scale', alt: 'Scaling storefront from 3 to 5 in production: the pods it adds, the autoscaler that may change it again, and the kubectl command.', box: { x: 470, y: 98, w: 500, h: 533 } })}</div>
 </div></section>
 
@@ -187,7 +187,7 @@ const BODY = `
   <div class="places">
     <div class="place rise"><h3>On your desktop</h3><p>macOS, Windows and Linux. Every cluster in your kubeconfig, and nothing to install in them.</p><code>brew install --cask lumovi/tap/lumovi</code><div class="pic">${shot({ name: 'clusters', alt: 'The clusters page: every cluster in the kubeconfig, grouped.', density: '1x', box: { x: 0, y: 0, w: 1100, h: 760 } })}</div></div>
     <div class="place rise"><h3>In your cluster</h3><p>One address for the team, with single sign-on, and rules on top of RBAC. One cluster or a fleet.</p><code>helm install lumovi oci://ghcr.io/lumovi/charts/lumovi -n lumovi --create-namespace</code><div class="pic">${shot({ name: 'access-profiles', alt: 'Access profiles: what everyone gets, and what developers, operators and auditors get.', density: '1x', box: { x: 0, y: 0, w: 1100, h: 760 } })}</div></div>
-    <div class="place rise"><h3>On your phone</h3><p>Your team's Lumovi in the phone's browser. Read anything; approve, scale, restart.</p><div class="phonepic">${shot({ name: 'phone-pods', alt: 'Pods on a phone, failing ones first.', density: '1x', box: { x: 0, y: 0, w: 390, h: 620 } })}</div></div>
+    <div class="place rise"><h3>On your phone</h3><p>Your team's Lumovi in the phone's browser. It reads, and makes the few changes that can't wait: an assistant's change, scale, restart, cordon.</p><div class="phonepic">${shot({ name: 'phone-pods', alt: 'Pods on a phone, failing ones first.', density: '1x', box: { x: 0, y: 0, w: 390, h: 620 } })}</div></div>
   </div>
 </div></section>
 
@@ -211,7 +211,7 @@ const BODY = `
 </div></section>
 
 <footer><div class="wrap">
-  <div>${logo(18)}<p style="margin-top:16px;max-width:280px">A calm, fast Kubernetes dashboard, on your desktop or in your cluster.</p></div>
+  <div>${logo(18)}<p style="margin-top:16px;max-width:280px">A Kubernetes dashboard with a built-in MCP server, on your desktop or in your cluster.</p></div>
   <div><b>Lumovi</b><a href="#">Desktop</a><a href="#">For teams</a><a href="#">AI assistants</a><a href="#">Plugins</a><a href="#">What's new</a></div>
   <div><b>Help</b><a href="#">Docs</a><a href="#">Download</a><a href="#">Security</a><a href="#">GitHub</a></div>
   <div><b>Project</b><a href="#">Sponsor</a><a href="#">Privacy</a><a href="#">Brand</a></div>

@@ -165,7 +165,7 @@ const INDEX: Entry[] = [
   },
   {
     job: 'Debug',
-    what: 'Logs of every pod merged, a shell, attach, a node shell, terminals with kubectl already pointed at the cluster, port forwards.',
+    what: 'A workload’s logs merged across its pods, a shell, attach, a node shell, and on the desktop, terminals and port forwards.',
     screens: ['logs', 'shell', 'terminal'],
   },
   {
@@ -196,7 +196,7 @@ const INDEX: Entry[] = [
   },
   {
     job: 'The record',
-    what: 'Everything done through Lumovi, by whom and how it was approved, hash-chained so anyone can check it.',
+    what: 'Everything done through Lumovi, by whom and how it was approved, hash-chained, so an edit or a gap shows.',
     screens: ['audit', 'audit-checked'],
   },
 ]
@@ -215,7 +215,7 @@ const SPEC: [string, string][] = [
   ['Installs in your cluster', 'Nothing, unless you run the team server there'],
   ['AI assistants', 'Any MCP client, 14 tools, as you, within your RBAC'],
   ['Each change', 'Its kubectl shown; permissions checked first; an assistant’s waits for you'],
-  ['The record', 'Hash-chained, checkable with any JSON tool'],
+  ['The record', 'Hash-chained: an edit or a gap shows, checked with jq and sha256sum'],
   ['Plugins', '32, for the tools your cluster already runs'],
   ['Telemetry', 'None. No account, and no analytics on this site'],
   ['Licence and price', 'Apache 2.0, free. Releases signed, with SBOMs'],
@@ -230,7 +230,7 @@ const BODY = `
 
 <header class="wrap mast">
   <h1>A Kubernetes dashboard<br><span class="dim">that shows its work.</span></h1>
-  <div><p>Lumovi has a built-in MCP server, so your AI assistant works on your clusters as you, and each change waits for you. Every change shows its kubectl. Everything done is on the record.</p>
+  <div><p>Lumovi has a built-in MCP server, so your AI assistant works on your clusters as you, and by default each change waits for you. Every change shows its kubectl. Everything done is on the record.</p>
   <div class="ctas"><a class="btn btn-primary" href="#get">Download for Mac</a><a class="btn btn-quiet" href="#get">Other ways ${icon('arrow-right', 16)}</a></div></div>
 </header>
 <div class="wall desk-only">${wall}</div>
@@ -242,7 +242,7 @@ const BODY = `
   <div class="proofs">
     <div class="proof"><h3>The kubectl</h3><p>Every change says what it is in kubectl, before it's made. Copy it, learn from it, or run it yourself.</p>${shot({ name: 'scale', alt: 'Scaling storefront from 3 to 5: the pods it adds, and its kubectl command.', box: { x: 480, y: 108, w: 480, h: 513 } })}</div>
     <div class="proof"><h3>The approval</h3><p>An assistant's change waits with its reason and its diff, checked by the cluster, until you answer.</p>${shot({ name: 'assistant-approval', alt: 'An assistant’s reason and the diff it makes, checked by the cluster.', box: { x: 381, y: 73, w: 678, h: 538 } })}</div>
-    <div class="proof"><h3>The record</h3><p>Who did what, through what, and how it was approved. Each entry follows from the last, so a gap shows.</p>${shot({ name: 'audit', alt: 'One entry of the record: made through an AI assistant as Jane, approved by her after 18 seconds.', box: { x: 1001, y: 52, w: 439, h: 640 } })}</div>
+    <div class="proof"><h3>The record</h3><p>Who did what, through what, and how it was approved. Each entry follows from the one before, so an edit or a gap shows.</p>${shot({ name: 'audit', alt: 'One entry of the record: made through an AI assistant as Jane, approved by her after 18 seconds.', box: { x: 1001, y: 52, w: 439, h: 640 } })}</div>
   </div>
 </section>
 
@@ -266,7 +266,7 @@ const BODY = `
   </div>
 </section>
 
-<footer><div class="wrap">${logo(18)}<span>A calm, fast Kubernetes dashboard, on your desktop or in your cluster.</span>
+<footer><div class="wrap">${logo(18)}<span>A Kubernetes dashboard with a built-in MCP server, on your desktop or in your cluster.</span>
   <div class="links"><a href="#">Docs</a><a href="#">GitHub</a><a href="#">Releases</a><a href="#">Security</a><a href="#">Sponsor</a><a href="#">Privacy</a></div>
 </div></footer>
 `

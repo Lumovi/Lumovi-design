@@ -120,7 +120,7 @@ const BEATS: Beat[] = [
   {
     time: '12:04',
     title: 'Checkout starts crash-looping, and it’s already at the top.',
-    text: 'Lumovi sorts by health everywhere, so what needs you is first, with its reason beside it. A status always has its icon and its word.',
+    text: 'Lists of things with a status put the worst first, with its reason beside it. Every status in lists and details has its icon and its word.',
     pic: pic(
       'mid',
       shot({
@@ -138,7 +138,7 @@ const BEATS: Beat[] = [
   {
     time: '12:06',
     title: 'Two of its three pods have restarted fourteen times.',
-    text: 'The deployment, its pods, their restarts, logs, events and history: one click from the list, without losing your place.',
+    text: 'The deployment, its pods, their restarts, logs, events and audit: one click from the list, without losing your place.',
     pic: pic(
       '',
       shot({
@@ -199,7 +199,7 @@ const BEATS: Beat[] = [
   {
     time: '18:00',
     title: 'At the end of the day, it’s all on the record.',
-    text: 'Every change and how it was approved, every shell, every log and Secret read, every sign-in. The log is hash-chained, so anyone can check that nothing was taken out of it.',
+    text: 'Every change and how it was approved, every shell, logs and Secrets read, and sign-ins on a team server. Each entry follows from the one before, so an edit or a gap shows.',
     pic: pic(
       '',
       shot({
@@ -232,7 +232,7 @@ const BODY = `
   <div class="when"></div>
   <div>
     <h1>When something breaks, Lumovi is the calm one.</h1>
-    <p>A Kubernetes dashboard with a built-in MCP server, on your desktop or in your cluster. What's wrong comes first, your AI assistant does the work as you, and each change waits for you. This is one day on a production cluster.</p>
+    <p>A Kubernetes dashboard with a built-in MCP server, on your desktop or in your cluster. What's wrong comes first, your AI assistant does the work as you, and by default each change waits for you. This is one day on a production cluster.</p>
     <div class="ctas"><a class="btn btn-primary" href="#download">Download for Mac</a><a class="btn btn-quiet" href="#day">Start at 11:58 ${icon('arrow-down', 16)}</a></div>
   </div>
 </header>
@@ -246,7 +246,7 @@ const BODY = `
     ${never('Install anything in your cluster.', 'The desktop app reads your clusters as kubectl does. The team server runs only where you put it.')}
     ${never('Send anything home.', 'No account, no telemetry. The website has no analytics either.')}
     ${never('Let an assistant do more than you can.', 'It acts as you, inside your RBAC, and Lumovi’s rules can only narrow that.')}
-    ${never('Change a cluster you’ve made read-only.', 'Not you, not your team, not an assistant, until it’s allowed again.')}
+    ${never('Change a cluster made read-only.', 'Not a person’s change through Lumovi, and not an assistant’s, until it’s allowed again. On a team server, that holds for the whole team.')}
     ${never('Hide what it’s about to do.', 'Every change shows the kubectl that does the same, before it’s made.')}
     ${never('Cost anything.', 'Apache 2.0, kept free by its sponsors. Releases are signed, with SBOMs.')}
   </ul></div>
