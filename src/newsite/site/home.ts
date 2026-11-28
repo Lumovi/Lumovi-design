@@ -74,21 +74,21 @@ const tile = (name: string, alt: string, title: string, text: string) =>
 const BODY = `
 <header class="hero">
   <div class="wrap">
-    <h1>Your clusters, clear.<br><span class="dim">Your agents, on the record.</span></h1>
-    <p class="lead">Lumovi is a Kubernetes dashboard with a built-in MCP server. It shows what's wrong first, lets your AI assistant do the work with each change waiting for you, and keeps a record of everything done.</p>
-    <div class="ctas"><a class="btn btn-primary" href="${PATHS.download.file}">Download for Mac</a><a class="btn btn-quiet" href="${PATHS.teams.file}">Install in your cluster ${icon('arrow-right', 16)}</a></div>
+    <h1>Your clusters, clear.<br><span class="dim">Your assistants, on the record.</span></h1>
+    <p class="lead">Lumovi is a Kubernetes dashboard with a built-in MCP server. It shows what’s wrong first. Your AI assistant can do the work, and by default each change waits for you. Everything done is on the record.</p>
+    <div class="ctas"><a class="btn btn-primary" href="${PATHS.download.file}">Download for macOS</a><a class="btn btn-quiet" href="${PATHS.teams.file}">Install in your cluster ${icon('arrow-right', 16)}</a></div>
     <p class="note">Free and open source. Also for Windows and Linux.</p>
   </div>
   <div class="stage"><div class="wrap">
-    ${pic({ name: 'overview', alt: "A cluster's overview in Lumovi: nodes, pods, workloads and warnings, CPU and memory, and pod health by namespace.", box: { x: 0, y: 0, w: 1440, h: 848 }, eager: true, phone: { x: 262, y: 108, h: 390 } })}
+    ${pic({ name: 'overview', alt: 'A cluster’s overview in Lumovi: nodes, pods, workloads and warnings, CPU and memory, and pod health by namespace.', box: { x: 0, y: 0, w: 1440, h: 848 }, eager: true, phone: { x: 262, y: 108, h: 390 } })}
   </div></div>
 </header>
 
 <section class="ch"><div class="wrap">
-  <div class="hd"><h2>What's wrong comes first.<br><span class="dim">Then everything else.</span></h2>
-  <p>Lists of things with a status put the worst first, so a crash loop is at the top before you go looking for it. Every status in lists and details has its icon and its word, never colour alone.</p></div>
+  <div class="hd"><h2>What’s wrong comes first.<br><span class="dim">Then everything else.</span></h2>
+  <p>Lists of things with a status put the worst first, so a crash loop is at the top before you go looking for it. Every status in lists and details has its icon and its word, never color alone.</p></div>
   <div class="big rise" style="max-width:860px">${pic({ name: 'overview-attention', alt: 'Needs attention: six objects, worst first, each with its status and why.', box: { x: 270, y: 86, w: 650, h: 420 }, phone: { x: 276, y: 96, h: 410 } })}</div>
-  <div class="facts">${fact('Problems at the top', 'The overview, and every list of things with a status, put the worst first. Alerts sort by severity.')}${fact('Thousands of pods', 'Lists of thousands of pods stay smooth.')}${fact('Calm when the cluster isn’t', 'If the connection drops, the last data stays on screen, and Lumovi says so.')}</div>
+  <div class="facts">${fact('Alerts, too', 'Alerts sort by severity.')}${fact('Thousands of pods', 'Lists of thousands of pods stay smooth.')}${fact('Calm when the cluster isn’t', 'If the connection drops, the last data stays on screen, and Lumovi says so.')}</div>
 </div></section>
 
 <section class="ch room"><div class="wrap">
@@ -96,13 +96,13 @@ const BODY = `
   <p>Connect any MCP client to Lumovi. It reads the cluster as you, inside your RBAC. When it wants to change something, by default the change waits for you, with its reason, its diff and the kubectl that does the same.</p></div>
   <div class="dialog rise">${pic({ name: 'assistant-approval', alt: 'An AI assistant asks to scale a deployment to 5 replicas: its reason, the diff and the kubectl command, with Reject and Approve.', box: { x: 380, y: 72, w: 680, h: 613 }, only: 'dark', phone: { x: 396, y: 84, h: 540 } })}</div>
   <div class="choices"><span>Ask you</span><span>Without asking</span><span>Never</span></div>
-  <p class="under">What assistants may do, for each cluster and namespace. Answer at your desk, or from your phone on your team's Lumovi. A change nobody answers expires.</p>
+  <p class="under">What assistants may do, for each cluster and namespace. Answer at your desk, or from your phone on your team’s Lumovi. A change nobody answers expires.</p>
   <a class="more" href="${PATHS.assistants.file}">How assistants work with Lumovi ${icon('arrow-right', 15)}</a>
 </div></section>
 
 <section class="ch"><div class="wrap">
   <div class="hd"><h2>Everything done, on the record.<br><span class="dim">Who, through what, and how it went.</span></h2>
-  <p>Every change and how it was approved. Every shell opened, logs and Secrets read, and sign-ins on a team server. Each entry follows from the one before, so an edit or a gap shows.</p></div>
+  <p>Every change and how it was approved. Every shell opened, logs and Secrets read, and sign-ins on a team server. Each entry holds the hash of the one before it, so an edit or a gap shows.</p></div>
   <div class="big rise">${pic({ name: 'audit', alt: 'The audit log: what was done through Lumovi, by whom and how it went; one entry open, a restart an AI assistant made as Jane, as she approved it.', phone: { x: 0, y: 296, h: 560 } })}</div>
 </div></section>
 
@@ -117,9 +117,9 @@ const BODY = `
   <p>The same Lumovi, at the same version, for one person or the whole team.</p></div>
   <div class="places">
     <div class="place rise"><h3>On your desktop</h3><p>macOS, Windows and Linux. Every cluster in your kubeconfig, and nothing to install in them.</p><code>brew install --cask lumovi/tap/lumovi</code><a class="go" href="${PATHS.desktop.file}">The desktop app ${icon('arrow-right', 15)}</a><div class="pic">${pic({ name: 'clusters', alt: 'The clusters page: every cluster in the kubeconfig, grouped.', density: '1x', box: { x: 0, y: 0, w: 1100, h: 700 } })}</div></div>
-    <div class="place rise"><h3>In your cluster</h3><p>One address for the team, with single sign-on and rules on top of RBAC. One cluster, or a fleet.</p><code>helm install lumovi oci://ghcr.io/lumovi/charts/lumovi -n lumovi --create-namespace</code><a class="go" href="${PATHS.teams.file}">Lumovi for teams ${icon('arrow-right', 15)}</a><div class="pic">${pic({ name: 'access-profiles', alt: 'Access profiles: what everyone gets, and what developers, operators and auditors get.', density: '1x', box: { x: 0, y: 0, w: 1100, h: 700 } })}</div></div>
+    <div class="place rise"><h3>In your cluster</h3><p>One address for the team, with single sign-on, and rules that narrow what RBAC allows. One cluster, or a fleet.</p><code>helm install lumovi oci://ghcr.io/lumovi/charts/lumovi -n lumovi --create-namespace</code><a class="go" href="${PATHS.teams.file}">Lumovi for teams ${icon('arrow-right', 15)}</a><div class="pic">${pic({ name: 'access-profiles', alt: 'Access profiles: what everyone gets, and what developers, operators and auditors get.', density: '1x', box: { x: 0, y: 0, w: 1100, h: 700 } })}</div></div>
   </div>
-  <p class="pocket-line"><b>And on your phone.</b> Your team's Lumovi works in a phone's browser. It reads, and makes the few changes that can't wait: an assistant's change, scale, restart, cordon.</p>
+  <p class="pocket-line"><b>And on your phone.</b> Your team’s Lumovi works in a phone’s browser. It reads, approves an assistant’s change, and makes the few changes that can’t wait: scale, restart, cordon.</p>
 </div></section>
 
 <section class="ch" style="padding-top:40px"><div class="wrap">
@@ -130,14 +130,14 @@ const BODY = `
     ${tile('helm', 'A Helm release’s history.', 'Helm', 'Releases, their history and rollback, upgrades dry-run first.')}
     ${tile('right-sizing', 'Right-sizing: what each workload should request.', 'Right-sizing', 'What each workload should request, from a week of usage.')}
     ${tile('plugin', 'A plugin’s page: everything it runs, failing first.', 'Plugins', '32 plugins for the tools your cluster already runs.')}
-    ${tile('command-palette', 'The command palette.', 'The keyboard', 'Anything in the cluster, or anything to do, from ⌘K.')}
+    ${tile('command-palette', 'The command palette.', 'The keyboard', 'Anything in the cluster, or anything to do, from ⌘K (Ctrl+K on Windows and Linux).')}
   </div>
 </div></section>
 
 <section class="end"><div class="wrap">
-  <h2>Free, and yours.<br><span class="dim">Nothing installed. Nothing sent home.</span></h2>
-  <p>Apache 2.0, with no account and no telemetry. Nothing runs in your cluster that you didn't put there. Releases are signed, with SBOMs.</p>
-  <div class="oses"><a class="btn btn-primary" href="${PATHS.download.file}#mac">Download for Mac</a><a class="btn" href="${PATHS.download.file}#windows">Windows</a><a class="btn" href="${PATHS.download.file}#linux">Linux</a></div>
+  <h2>Free, and yours.<br><span class="dim">No account. Nothing sent home.</span></h2>
+  <p>Apache 2.0, with no telemetry. Nothing runs in your cluster that you didn’t put there. Releases are signed, with SBOMs.</p>
+  <div class="oses"><a class="btn btn-primary" href="${PATHS.download.file}#mac">Download for macOS</a><a class="btn" href="${PATHS.download.file}#windows">Windows</a><a class="btn" href="${PATHS.download.file}#linux">Linux</a></div>
   <div><span class="cmd">${icon('square-terminal', 16)}helm install lumovi oci://ghcr.io/lumovi/charts/lumovi -n lumovi --create-namespace</span></div>
   <a class="all" href="${PATHS.download.file}">Everything about installing ${icon('arrow-right', 15)}</a>
 </div></section>

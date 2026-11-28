@@ -1,9 +1,9 @@
 /**
  * The new lumovi.dev (LMV-416), from the Showroom sketch Péter picked (LMV-415): what every
- * page shares. That's the nav (with a menu on a phone), the footer, a page's heading, a
- * chapter, and the product's screens.
+ * page shares. That’s the nav (with a menu on a phone), the footer, a page’s heading, a
+ * chapter, and the product’s screens.
  *
- * Screens are the product's own. On a phone, the site shows no picture of Lumovi on a phone
+ * Screens are the product’s own. On a phone, the site shows no picture of Lumovi on a phone
  * (Péter, 2026-11-28), and a desktop screen never shrinks below its own size. Instead it
  * becomes a window onto the screen at 1×, anchored at its useful corner and running off the
  * right edge (`pic`'s `phone`).
@@ -58,7 +58,7 @@ nav.top .logo svg { height: 20px; width: auto; }
 .menu-btn { display: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); background: none; border: 0; height: 44px; padding: 0 4px; cursor: pointer; }
 .menu { display: none; }
 
-/* A page's heading: centered, as the home page's hero. */
+/* A page’s heading: centered, as the home page’s hero. */
 .head { text-align: center; padding: 104px 0 0; }
 .head h1 { font-size: clamp(42px, 5.6vw, 80px); letter-spacing: -0.05em; line-height: 1; }
 .head .lead { margin: 24px auto 0; max-width: 680px; font-size: 21px; line-height: 1.45; color: var(--ink-3); }
@@ -83,7 +83,7 @@ h2 { font-size: clamp(34px, 4vw, 56px); }
 .checks li { display: flex; gap: 12px; font-size: 17px; color: var(--ink-3); }
 .checks li .i { flex: none; margin-top: 4px; color: var(--ink); }
 
-/* The dark room: one chapter that's dark in both themes, a step above the page in dark. */
+/* The dark room: one chapter that’s dark in both themes, a step above the page in dark. */
 .room { background: #0a0a0a; color: #fafafa; --ink: #fafafa; --ink-2: #8f8f8f; --ink-3: #a3a3a3; --line: #262626; --blue-text: #5ea2f0; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .room { background: #161616; } }
 :root[data-theme='dark'] .room { background: #161616; }
@@ -133,7 +133,7 @@ footer.bottom .fine { grid-column: 1 / -1; margin-top: 32px; padding-top: 24px; 
   .big { margin-top: 40px; }
   .facts { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
   .split { grid-template-columns: 1fr; gap: 40px; }
-  .cmd { font-size: 12px; }
+  .cmd { font-size: 12px; white-space: normal; overflow-wrap: anywhere; align-items: flex-start; }
   footer.bottom .wrap { grid-template-columns: 1fr 1fr; }
   footer.bottom .wrap > div:first-child { grid-column: 1 / -1; }
 }
@@ -160,12 +160,12 @@ export function footer(): string {
   <div><b>Lumovi</b>${a('desktop')}${a('teams')}${a('assistants')}${a('plugins')}${a('whats-new')}</div>
   <div><b>Help</b><a href="${EXTERNAL.docs}">Docs</a>${a('download')}${a('security')}<a href="${EXTERNAL.github}">GitHub</a></div>
   <div><b>Project</b>${a('sponsor')}${a('privacy')}<a href="${EXTERNAL.brand}">Brand</a></div>
-  <div class="fine"><span>Free and open source, kept free by its sponsors. Every screen on this site is Lumovi's own.</span><div class="theme" role="group" aria-label="Theme"><button type="button" data-t="system" aria-pressed="true">System</button><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></div>
+  <div class="fine"><span>Free and open source, kept free by its sponsors. Every screen on this site is Lumovi’s own.</span><div class="theme" role="group" aria-label="Theme"><button type="button" data-t="system" aria-pressed="true">System</button><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></div>
 </div></footer>`
 }
 
 export interface Pic extends Shot {
-  /** On a phone: the window's top-left corner in the screen's own pixels, and its height. */
+  /** On a phone: the window’s top-left corner in the screen’s own pixels, and its height. */
   phone?: { x: number; y: number; h: number }
 }
 
@@ -183,7 +183,7 @@ export function pic(p: Pic): string {
 export const fact = (title: string, text: string) => `<div><b>${title}</b><p>${text}</p></div>`
 export const check = (text: string) => `<li>${icon('circle-check', 18)}<span>${text}</span></li>`
 
-/** The phone's menu, and pictures that fade up once as they arrive. */
+/** The phone’s menu, and pictures that fade up once as they arrive. */
 const SCRIPT = `
 const b=document.querySelector('.menu-btn'),m=document.getElementById('menu');
 b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
