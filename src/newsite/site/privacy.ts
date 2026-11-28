@@ -52,7 +52,7 @@ const BODY = `
 
 <div class="wrap"><article class="doc">
   <h2>This website</h2>
-  <p>Its pages run no analytics code and set no cookies of their own. Cloudflare, which serves the site, adds four things to it for now. We\u2019ve asked for all four to be turned off, and this list goes when they are:</p>
+  <p>Its pages run no analytics code and set no cookies of their own. Cloudflare, which serves the site, adds four things to it:</p>
   <ul class="conn host">
     <li><b>A bot check\u2019s cookie</b><span>__cf_bm, kept for 30 minutes, to tell people from bots.</span></li>
     <li><b>A bot check\u2019s script</b><span>It runs in your browser for the same reason. It comes from lumovi.dev, but isn\u2019t part of the site\u2019s own code.</span></li>
