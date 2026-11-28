@@ -4,8 +4,9 @@ import { assistants } from './assistants.ts'
 import { desktop } from './desktop.ts'
 import { download } from './download.ts'
 import { home } from './home.ts'
+import { plugins } from './plugins.ts'
 import { teams } from './teams.ts'
 
-const PAGES: SitePage[] = [home, download, assistants, desktop, teams]
+const PAGES: SitePage[] = [home, download, assistants, desktop, teams, plugins]
 
 export const SITE = PAGES.map((p) => ({ id: p.id, name: p.title, html: () => site(p) }))

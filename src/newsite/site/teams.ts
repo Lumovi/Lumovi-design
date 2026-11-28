@@ -51,16 +51,16 @@ const BODY = `
 
 <section class="ch" id="sign-in"><div class="wrap split">
   <div><h2>Everyone signs in as themselves.</h2>
-  <ul class="checks">${check('With single sign-on, a token, or your proxy.')}${check('Groups follow your identity provider.')}${check('The browser keeps nothing but a session cookie.')}${check('Lumovi never acts as Kubernetes’ own users or groups.')}</ul></div>
+  <ul class="checks">${check('With single sign-on, a token (Kubernetes 1.28 or later), or your proxy.')}${check('Groups follow your identity provider.')}${check('The browser holds no token, only a session cookie.')}${check('Lumovi never acts as Kubernetes’ own system users or groups.')}</ul></div>
   <div class="big rise">${pic({ name: 'server-single-sign-on', alt: 'Lumovi served from a cluster: signing in with single sign-on.', box: { x: 470, y: 250, w: 500, h: 360 }, phone: { x: 520, y: 280, h: 290 } })}</div>
 </div></section>
 
 <section class="ch tint" id="access"><div class="wrap">
   <div class="hd"><h2>Access: who may do what.<br><span class="dim">Never more than RBAC allows.</span></h2>
-  <p>Lumovi’s groups are your identity provider’s groups and people. Profiles say what each may do, grants give them where, and limits hold anyone back wherever they match. Check anyone, and see which grant or limit says so.</p></div>
+  <p>Profiles say what each group may do, grants give them where, and limits hold anyone back wherever they match. Check anyone, and see which grant or limit says so. Each person allows their own AI assistant, within the limits you set, and a cluster made read-only holds for the whole team.</p></div>
   <div class="duo">
     <figure class="rise" style="margin:0">${pic({ name: 'access-profiles', alt: 'Profiles side by side: what everyone signed in gets, and what developers, operators and auditors get where grants give it.', box: FULL, phone: { x: 130, y: 300, h: 470 } })}<figcaption>Profiles: what everyone gets, and what grants add.</figcaption></figure>
-    <figure class="rise" style="margin:0">${pic({ name: 'access-check', alt: 'Checking an on-call developer in the shop namespace on production: what he may do, and which grant or limit says so.', box: { x: 600, y: 300, w: 840, h: 480 }, phone: { x: 480, y: 350, h: 400 } })}<figcaption>Check someone: what they may do here, and why.</figcaption></figure>
+    <figure class="rise" style="margin:0">${pic({ name: 'access-check', alt: 'Checking an on-call developer in the shop namespace on production: what they may do, and which grant or limit says so.', box: { x: 600, y: 300, w: 840, h: 480 }, phone: { x: 480, y: 350, h: 400 } })}<figcaption>Check someone: what they may do here, and why.</figcaption></figure>
   </div>
   <div class="four">
     <div><b>Groups</b><span>From your identity provider, or people by name.</span></div>
@@ -83,7 +83,7 @@ const BODY = `
 
 <section class="ch" id="record"><div class="wrap split">
   <div><h2>On the record.<br><span class="dim">And off the server, too.</span></h2>
-  <ul class="checks">${check('Every change and how it was approved, shells, logs and Secrets read, and sign-ins.')}${check('Each entry holds the hash of the one before it, so an edit or a gap shows.')}${check('On a team server, it also goes to your log collector and a webhook.')}${check('Read-only on a team server holds for the whole team.')}</ul>
+  <ul class="checks">${check('Every change and how it was approved, shells, logs and Secrets read, and sign-ins.')}${check('Each entry holds the hash of the one before it, so an edit or a gap shows.')}${check('On a team server, it also goes to your log collector and a webhook.')}</ul>
   <a class="btn btn-quiet" style="margin-top:20px;padding:0" href="${PATHS.security.file}">Security and the record ${icon('arrow-right', 16)}</a></div>
   <div class="big rise">${pic({ name: 'audit-checked', alt: 'The audit log, checked: all 14 events hold, each following from the one before it, with the newest’s hash to compare with a copy kept elsewhere.', box: { x: 0, y: 60, w: 1440, h: 690 }, phone: { x: 24, y: 205, h: 115 } })}</div>
 </div></section>
@@ -92,7 +92,7 @@ const BODY = `
   <div class="hd"><h2>A chart that keeps to itself.</h2>
   <p>Kubernetes 1.25 or later, Helm 3.8 or later, on linux/amd64 or linux/arm64 nodes. The image includes everything else.</p></div>
   <div class="four">
-    <div><b>Non-root</b><span>The chart runs as non-root, with a read-only file system.</span></div>
+    <div><b>Non-root</b><span>Lumovi runs as non-root, with a read-only file system.</span></div>
     <div><b>OpenShift</b><span>It runs under OpenShift’s restricted SCC.</span></div>
     <div><b>Signed</b><span>The image and the chart are signed with cosign, with SBOMs.</span></div>
     <div><b>One version</b><span>The same Lumovi, at the same version, as the desktop app.</span></div>
@@ -101,7 +101,7 @@ const BODY = `
 
 <section class="end"><div class="wrap">
   <h2>Run it for your team.</h2>
-  <p>One line to install, then everyone signs in.</p>
+  <p>One line to install. Then set up sign-in, and your team opens it.</p>
   <span class="cmd">${icon('square-terminal', 16)}${HELM}</span>
   <div class="ctas"><a class="btn btn-quiet" href="${PATHS.download.file}#cluster">Everything about installing ${icon('arrow-right', 16)}</a></div>
 </div></section>
