@@ -26,9 +26,12 @@ const CSS = `
 
 const CONN: [string, string][] = [
   ['Your clusters', 'What you open, as kubectl would, and through them Prometheus.'],
-  ['Chart repositories and registries', 'Those you add, and install or upgrade from.'],
+  ['Chart repositories and registries', 'Those you install or upgrade from.'],
   ['Artifact Hub', 'When you search it for charts.'],
-  ['AWS', 'When you add clusters from it.'],
+  [
+    'AWS, through your aws CLI',
+    'When you add clusters from AWS, your own aws CLI asks AWS. Lumovi doesn\u2019t.',
+  ],
   ['dl.k8s.io', 'For the kubectl each terminal gets. You can turn it off.'],
   ['GitHub, for new versions', 'To look for a newer Lumovi. You can turn it off.'],
   [
@@ -49,7 +52,7 @@ const BODY = `
 
 <div class="wrap"><article class="doc">
   <h2>This website</h2>
-  <p>It has no analytics and no trackers. The only cookie is the hosting network's bot check (__cf_bm), which expires after 30 minutes. The download page asks GitHub for the latest release, from your browser, so GitHub sees that request, and the files you download come from GitHub too. If you choose a theme at the bottom of a page, your browser remembers it, and nothing else.</p>
+  <p>It has no analytics and no trackers, and sets no cookies. The hosting network sets one, a bot check (__cf_bm) that expires after 30 minutes. The download page asks GitHub for the latest release, from your browser, so GitHub sees that request, and the files you download come from GitHub too. If you choose a theme at the bottom of a page, your browser remembers it, and nothing else.</p>
 
   <h2>The desktop app</h2>
   <p>It has no telemetry and no account. It connects only to these:</p>
@@ -57,7 +60,7 @@ const BODY = `
   <p>The docs list <a href="${EXTERNAL.docs}">what it connects to</a>, in full.</p>
 
   <h2>The team server</h2>
-  <p>It runs where you put it, and keeps its state there: who’s signed in, each person’s settings, and the record. It sends nothing about you or your clusters to the Lumovi project. It reads the sponsor card from GitHub, as the desktop app does.</p>
+  <p>It runs where you put it, and keeps its state there: who’s signed in, each person’s settings, and the record. It sends nothing about you or your clusters to the Lumovi project. It reads the sidebar\u2019s sponsor card from GitHub, sending nothing but the request.</p>
 
   <h2>Questions</h2>
   <p>Ask on <a href="${EXTERNAL.github}">GitHub</a>. For anything about security, write to <a href="mailto:security@lumovi.dev">security@lumovi.dev</a>.</p>

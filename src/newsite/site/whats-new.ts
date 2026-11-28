@@ -86,7 +86,7 @@ const BODY = `
   <ul>
     <li><b>Find in YAML</b><span>⌘F in every YAML view and diff, with a Find button over YAML.</span></li>
     <li><b>Objects that point here</b><span>A plugin lists its objects in the detail of what they point at.</span></li>
-    <li><b>Findings</b><span>A new column on workload lists, counting a scanner’s reports.</span></li>
+    <li><b>Findings</b><span>A new column on workload lists, showing the worst a scanner found in each.</span></li>
     <li><b>Trivy’s Security page</b><span>What to fix first, from what Trivy Operator found.</span></li>
   </ul>
   <div class="row"><a class="btn btn-primary" href="${PATHS.download.file}">Download 1.24.0</a><a class="btn btn-quiet" href="${REL('1.24.0')}">Every change in 1.24.0 ${icon('arrow-right', 16)}</a></div>
