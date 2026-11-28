@@ -62,6 +62,7 @@ nav.top .logo svg { height: 20px; width: auto; }
 .head { text-align: center; padding: 104px 0 0; }
 .head h1 { font-size: clamp(42px, 5.6vw, 80px); letter-spacing: -0.05em; line-height: 1; }
 .head .lead { margin: 24px auto 0; max-width: 680px; font-size: 21px; line-height: 1.45; color: var(--ink-3); }
+.head .lead a { color: var(--blue-text); }
 .ctas { display: flex; gap: 20px; justify-content: center; align-items: center; margin-top: 36px; flex-wrap: wrap; }
 .note { margin-top: 14px; font-size: 14px; color: var(--ink-3); }
 

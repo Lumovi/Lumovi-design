@@ -62,15 +62,15 @@ const PARTS: Part[] = [
     title: 'The record.',
     dim: 'An edit or a gap shows.',
     lede: 'What was done through Lumovi, by whom, through what, and how it went.',
-    body: `<ul class="checks">${check('Every change and how it was approved, every shell opened, logs and Secrets read, sign-ins on a team server, and every call an AI assistant makes, its reads too.')}${check('Each entry holds the hash of the one before it, so an edit or a gap shows. Compare the newest with a copy kept elsewhere, and a removal shows too.')}${check('On a team server it also goes to your log collector and a webhook. A team server can be set to keep changes only.')}${check('Export it, and check it with jq and sha256sum.')}</ul>
+    body: `<ul class="checks">${check('Every change and how it was approved, every shell opened, logs and Secrets read, sign-ins on a team server, and every call an AI assistant makes, its reads too.')}${check('Each entry holds the hash of the one before it, so an edit or a gap shows. Keep a copy of the newest entry\u2019s hash elsewhere, and entries removed from the end show too.')}${check('On a team server it also goes to your log collector and a webhook. A team server can be set to keep changes only.')}${check('Export it, and check it with jq and sha256sum.')}</ul>
     <div class="pics">${pic({ name: 'audit-checked', alt: 'The audit log, checked: all 14 events hold, each following from the one before it, with the newest’s hash to compare with a copy kept elsewhere.', box: { x: 0, y: 60, w: 1440, h: 690 }, phone: { x: 24, y: 205, h: 115 } })}</div>`,
   },
   {
     id: 'secrets',
     title: 'Secrets stay hidden.',
     dim: 'Until someone asks.',
-    lede: 'A Secret’s keys show; its values stay hidden until someone with the right to see them asks, and the asking is recorded.',
-    body: `<ul class="checks">${check('For AI assistants, a Secret shows its values, its keys only, or nothing, namespace by namespace.')}${check('Sensitive environment values are hidden from assistants by default.')}${check('Kubeconfig credentials, tokens and keys stay in the desktop app’s main process. The page never sees them.')}</ul>
+    lede: 'On a Secret’s page, its keys show; its values stay hidden until someone with the right to see them asks, and the asking is recorded.',
+    body: `<ul class="checks">${check('For AI assistants, a Secret shows its values, its keys only, or nothing, namespace by namespace.')}${check('Sensitive environment values are hidden from assistants by default.')}${check('Kubeconfig credentials, tokens and keys stay in the desktop app’s main process. The app’s interface never sees them.')}</ul>
     <div class="pics">${pic({ name: 'secret', alt: 'A Secret’s keys, its values hidden until asked for.', box: { x: 0, y: 0, w: 1440, h: 848 }, density: '1x' })}</div>`,
   },
   {
@@ -83,11 +83,19 @@ const PARTS: Part[] = [
     <p class="lede" style="font-size:16px"><a href="${SEC}#checking-a-release">Checking a release</a> has every command.</p>`,
   },
   {
+    id: 'server',
+    title: 'The team server.',
+    dim: 'What it runs as, and what it reaches.',
+    lede: 'Where a team works, and where audits look.',
+    body: `<ul class="checks">${check('Lumovi runs as non-root, with a read-only file system, and under OpenShift\u2019s restricted SCC.')}${check('The image and the chart are signed with cosign, with SBOMs.')}${check('The browser holds no token, only a session cookie.')}${check('Private clusters join a fleet through an agent that dials out, so nothing opens a way in.')}${check('The record also goes to your log collector and a webhook.')}</ul>
+    <p class="lede" style="font-size:16px"><a href="https://docs.lumovi.dev">What the server can and never does</a>, in the docs.</p>`,
+  },
+  {
     id: 'desktop',
     title: 'The desktop app.',
     dim: 'Built to keep credentials in.',
     lede: 'Lumovi handles cluster credentials, so the app is built to keep them contained.',
-    body: `<ul class="checks">${check('The page runs sandboxed, with context isolation, no Node.js integration and a strict Content Security Policy.')}${check('Only the app’s own page is answered, and every argument it sends is checked.')}${check('For a company’s computers: its proxy and certificate authorities, and a policy that locks what IT sets on every desktop.')}${check('No telemetry and no account.')}</ul>
+    body: `<ul class="checks">${check('The app\u2019s interface runs sandboxed, with context isolation, no Node.js integration and a strict Content Security Policy.')}${check('The main process answers only the app’s own interface, and checks every argument it sends.')}${check('For a company’s computers: its proxy and certificate authorities, and a policy that locks what IT sets on every desktop.')}${check('No telemetry and no account.')}</ul>
     <p class="lede" style="font-size:16px"><a href="${PATHS.privacy.file}">What the app connects to</a>, in full.</p>`,
   },
   {
@@ -101,14 +109,14 @@ const PARTS: Part[] = [
       <li><b>In 90 days</b><span>A release with the fix, and an advisory, with a CVE where it warrants one, that credits you unless you’d rather it didn’t. Sooner for what’s being exploited.</span></li>
     </ol>
     <div class="mail"><a class="btn btn-primary" href="mailto:security@lumovi.dev">security@lumovi.dev</a><a class="btn btn-quiet" href="https://github.com/Lumovi/Lumovi/security/advisories/new">Or a GitHub security advisory ${icon('arrow-right', 16)}</a></div>
-    <p class="lede" style="font-size:16px">We won’t take action against research done in good faith: on your own clusters and data, without disrupting others. Fixes go into a new release of the latest version, so keep to the latest.</p>`,
+    <p class="lede" style="font-size:16px">We won’t take action against research done in good faith: on your own clusters and data, without disrupting others. Fixes go into a new release of the latest version, so stay on the latest version.</p>`,
   },
 ]
 
 const BODY = `
 <header class="head"><div class="wrap">
   <h1>Security.<br><span class="dim">What Lumovi does with access, and what it doesn’t.</span></h1>
-  <p class="lead">Lumovi works with your permissions and nothing more, keeps a record of every change, and ships releases you can check. Here is how, from the README and the security policy.</p>
+  <p class="lead">Lumovi works with your permissions and nothing more, keeps a record of every change, and ships releases you can check. Here is how. The <a href="${SEC}">security policy</a> has the rest.</p>
   <nav class="toc" aria-label="On this page">${PARTS.map((p) => `<a href="#${p.id}">${p.title.replace(/[.?]$/, '')}</a>`).join('')}</nav>
 </div></header>
 <div style="height:96px"></div>
