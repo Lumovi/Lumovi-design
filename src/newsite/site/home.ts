@@ -9,6 +9,7 @@ import { check, fact, PATHS, pic, type SitePage } from './chrome.ts'
 const CSS = `
 .hero { padding: 112px 0 0; text-align: center; }
 .hero h1 { font-size: clamp(46px, 6.2vw, 88px); letter-spacing: -0.05em; line-height: 0.98; }
+.note a { color: var(--blue-text); }
 .hero .lead { margin: 28px auto 0; max-width: 680px; font-size: 21px; line-height: 1.45; color: var(--ink-3); }
 .stage { position: relative; margin-top: 72px; }
 .stage::before { content: ''; position: absolute; inset: 38% 0 0; background: var(--bg-2); }
@@ -66,6 +67,9 @@ const CSS = `
   .tile .shot { display: none; }
   .end { padding: 96px 0; }
 }
+@media (max-width: 359px) {
+  .hero h1 { font-size: 38px; }
+}
 `
 
 const tile = (name: string, alt: string, title: string, text: string) =>
@@ -74,10 +78,10 @@ const tile = (name: string, alt: string, title: string, text: string) =>
 const BODY = `
 <header class="hero">
   <div class="wrap">
-    <h1>Your clusters, clear.<br><span class="dim">Your assistants, on the record.</span></h1>
+    <h1><span class="ph">Your clusters,</span> <span class="ph">clear.</span><br><span class="dim"><span class="ph">Your assistants,</span> <span class="ph">on the record.</span></span></h1>
     <p class="lead">Lumovi is a Kubernetes dashboard with a built-in MCP server. It shows what’s wrong first. Your AI assistant can do the work, and by default each change waits for you. Every change is on the record.</p>
     <div class="ctas"><a class="btn btn-primary" href="${PATHS.download.file}">Download for macOS</a><a class="btn btn-quiet" href="${PATHS.teams.file}">Install in your cluster ${icon('arrow-right', 16)}</a></div>
-    <p class="note">Free and open source, for macOS, Windows and Linux.</p>
+    <p class="note">Free and open source, for <a href="${PATHS.download.file}">macOS, Windows and Linux</a>.</p>
   </div>
   <div class="stage"><div class="wrap">
     ${pic({ name: 'overview', alt: 'A cluster’s overview in Lumovi: nodes, pods, workloads and warnings, CPU and memory, and pod health by namespace.', box: { x: 0, y: 0, w: 1440, h: 848 }, eager: true, phone: { x: 262, y: 108, h: 390 } })}

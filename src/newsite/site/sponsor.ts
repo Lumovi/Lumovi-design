@@ -23,7 +23,7 @@ const CSS = `
 
 const BODY = `
 <header class="head"><div class="wrap">
-  <h1>Help keep Lumovi free.<br><span class="dim">Sponsor it on GitHub.</span></h1>
+  <h1><span class="ph">Help keep</span> <span class="ph">Lumovi free.</span><br><span class="dim"><span class="ph">Sponsor it</span> <span class="ph">on GitHub.</span></span></h1>
   <p class="lead">Lumovi is free and open source, with no account, no telemetry and no paid edition. If it’s useful to you or your team, sponsoring it helps keep it that way.</p>
   <div class="ctas"><a class="btn btn-primary" href="${GH}">Sponsor on GitHub</a></div>
 </div></header>

@@ -46,6 +46,8 @@ const href = (id: PageId) => PATHS[id].file
 export const CSS = `
 :root { --gutter: max(4vw, 20px); }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+/* A heading breaks between its phrases, never inside one (the brand's line breaks by meaning). */
+.ph { white-space: nowrap; }
 .phone-only { display: none; }
 
 /* Nav: 56 px, sticky, the page showing through. Links at 14 px; the Download button 32 px. */
@@ -134,9 +136,15 @@ footer.bottom .fine { grid-column: 1 / -1; margin-top: 32px; padding-top: 24px; 
   .big { margin-top: 40px; }
   .facts { grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
   .split { grid-template-columns: 1fr; gap: 40px; }
-  .cmd { font-size: 12px; white-space: normal; overflow-wrap: anywhere; align-items: flex-start; }
+  .cmd { display: block; font-size: 12px; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+  .cmd .i { display: none; }
+  .btn-quiet { white-space: normal; height: auto; min-height: 44px; }
   footer.bottom .wrap { grid-template-columns: 1fr 1fr; }
   footer.bottom .wrap > div:first-child { grid-column: 1 / -1; }
+}
+/* The narrowest phones: a heading's phrases still fit whole. */
+@media (max-width: 359px) {
+  .head h1 { font-size: 36px; }
 }
 `
 

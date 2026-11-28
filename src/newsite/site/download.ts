@@ -101,7 +101,7 @@ const SPEC: [string, string][] = [
 
 const BODY = `
 <header class="head"><div class="wrap">
-  <h1>Download Lumovi.<br><span class="dim">Free, on your desktop or in your cluster.</span></h1>
+  <h1><span class="ph">Download Lumovi.</span><br><span class="dim"><span class="ph">Free,</span> <span class="ph">on your desktop</span> <span class="ph">or</span> <span class="ph">in your cluster.</span></span></h1>
   <p class="lead">The same app and the same version on macOS, Windows and Linux, and in your cluster for your team. The desktop app keeps itself up to date.</p>
   <p class="ver">Version ${V} · November 28, 2026 · <a href="${PATHS['whats-new'].file}">What’s new</a></p>
 </div></header>

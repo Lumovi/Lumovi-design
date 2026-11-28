@@ -121,7 +121,7 @@ const card = (name: string, title: string, text: string) =>
 
 const BODY = `
 <header class="head"><div class="wrap">
-  <h1>The tools your cluster runs.<br><span class="dim">32 plugins, each tool in its place.</span></h1>
+  <h1><span class="ph">The tools</span> <span class="ph">your cluster runs.</span><br><span class="dim"><span class="ph">32 plugins,</span> <span class="ph">each tool</span> <span class="ph">in its place.</span></span></h1>
   <p class="lead">Lumovi reads the custom resources of the tools you already run. A plugin gives a tool’s kinds their own lists, with what’s failing first, and five tools also get pages of their own.</p>
   <div class="ctas"><a class="btn btn-primary" href="${PATHS.download.file}">Download for macOS</a><a class="btn btn-quiet" href="https://github.com/Lumovi/Lumovi-plugins">Every plugin, on GitHub ${icon('arrow-right', 16)}</a></div>
   <div class="hero-pic">${pic({ name: 'plugin', alt: 'Flux’s plugin: everything Flux runs in one list, what’s failing first, and a tab for each of its kinds.', box: { x: 0, y: 0, w: 1440, h: 848 }, eager: true, phone: { x: 262, y: 100, h: 360 } })}</div>

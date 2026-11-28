@@ -220,7 +220,7 @@ const JOBS: Job[] = [
 
 const BODY = `
 <header class="head"><div class="wrap">
-  <h1>Every cluster, on your desktop.<br><span class="dim">What’s wrong first, then everything else.</span></h1>
+  <h1><span class="ph">Every cluster,</span> <span class="ph">on your desktop.</span><br><span class="dim"><span class="ph">What’s wrong first,</span> <span class="ph">then</span> <span class="ph">everything else.</span></span></h1>
   <p class="lead">Lumovi on macOS, Windows and Linux reads every cluster in your kubeconfig, as kubectl does, with nothing to install in them. Every change shows its kubectl, and your team’s Lumovi has the same pages, in a browser.</p>
   <div class="ctas"><a class="btn btn-primary" href="${PATHS.download.file}">Download for macOS</a><a class="btn btn-quiet" href="${PATHS.teams.file}">For your whole team ${icon('arrow-right', 16)}</a></div>
   <div class="hero-pic">${pic({ name: 'pod', alt: 'Pods, failing first, with one pod’s details beside the list: its containers, their usage and state.', box: FULL, eager: true, phone: { x: 262, y: 110, h: 400 } })}</div>

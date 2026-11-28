@@ -115,7 +115,7 @@ const PARTS: Part[] = [
 
 const BODY = `
 <header class="head"><div class="wrap">
-  <h1>Security.<br><span class="dim">What Lumovi does with access, and what it doesn’t.</span></h1>
+  <h1><span class="ph">Security.</span><br><span class="dim"><span class="ph">What Lumovi does</span> <span class="ph">with access,</span> <span class="ph">and what</span> <span class="ph">it doesn’t.</span></span></h1>
   <p class="lead">Lumovi works with your permissions and nothing more, keeps a record of every change, and ships releases you can check. Here is how. The <a href="${SEC}">security policy</a> has the rest.</p>
   <nav class="toc" aria-label="On this page">${PARTS.map((p) => `<a href="#${p.id}">${p.title.replace(/[.?]$/, '')}</a>`).join('')}</nav>
 </div></header>

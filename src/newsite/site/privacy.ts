@@ -46,7 +46,7 @@ const CONN: [string, string][] = [
 
 const BODY = `
 <header class="head"><div class="wrap">
-  <h1>Privacy.<br><span class="dim">What’s kept, and what isn’t.</span></h1>
+  <h1><span class="ph">Privacy.</span><br><span class="dim"><span class="ph">What’s kept,</span> <span class="ph">and what isn’t.</span></span></h1>
   <p class="lead">Lumovi has no telemetry and no accounts. This website runs no analytics code; it keeps only the daily totals its host counts anyway.</p>
 </div></header>
 

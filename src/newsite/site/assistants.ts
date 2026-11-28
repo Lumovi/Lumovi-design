@@ -59,7 +59,7 @@ const CHANGE = ['Apply a manifest', 'Scale', 'Restart', 'Delete a resource']
 
 const BODY = `
 <header class="head"><div class="wrap">
-  <h1>Your assistant works as you.<br><span class="dim">You decide what it may change.</span></h1>
+  <h1><span class="ph">Your assistant</span> <span class="ph">works as you.</span><br><span class="dim"><span class="ph">You decide</span> <span class="ph">what it</span> <span class="ph">may change.</span></span></h1>
   <p class="lead">Lumovi has a built-in MCP server. Connect any AI assistant that speaks MCP, and it works on your clusters through Lumovi: as you, inside your RBAC, within the rules you set. By default, each change it asks for waits for your answer, and what it changes is on the record.</p>
   <div class="ctas"><a class="btn btn-primary" href="${PATHS.download.file}">Download for macOS</a><a class="btn btn-quiet" href="${EXTERNAL.docs}">Connect an assistant, in the docs ${icon('arrow-right', 16)}</a></div>
   <div class="hero-pic">${pic({ name: 'assistant-approval', alt: 'An AI assistant asks to scale storefront to 5 replicas, because checkout latency has doubled and its pods are at 95% CPU: the diff, the kubectl command, how long it still waits, Reject and Approve.', box: { x: 380, y: 72, w: 680, h: 613 }, eager: true, phone: { x: 396, y: 84, h: 540 } })}</div>

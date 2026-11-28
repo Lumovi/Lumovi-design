@@ -59,21 +59,20 @@ const EARLIER: [v: string, date: string, paras: string[]][] = [
     'October 22, 2026',
     [
       '1.23.0 has two security fixes: every object’s name and namespace is checked before the cluster is asked, and an answer that isn’t the object asked for is refused; and on a server, people’s groups follow the sign-in provider, and someone it disables is signed out.',
-      'It also adds a Search page, a Settings screen with keyboard shortcuts of your own, several clusters in one list, a Map of the whole cluster, Helm repositories with a chart browser and Update available, Compare with…, certificates in Secrets, quotas that show how full they are, links to what you’re looking at, tabs that move to a window of their own, and adding EKS clusters from AWS.',
     ],
   ],
   [
     '1.22.1',
     'October 15, 2026',
     [
-      '1.22.1 makes the pages Lumovi’s plugins draw look and work like Lumovi’s own: a page that is one list, such as Argo CD’s Applications, is drawn as Lumovi’s lists are, with their count, chips, filter and pages of rows, and every plugin’s page is framed as Lumovi’s are.',
+      '1.22.1 makes the pages Lumovi’s plugins draw look and work like Lumovi’s own: a page that is one list, such as Argo CD’s Applications, is drawn as Lumovi’s lists are, with their count, chips, filter and pages of rows, and every plugin’s page is framed as Lumovi’s are, named in the bar for the page that’s open. A plugin’s page no longer has a line of its own saying whose it is: the bar’s More (⋯) says that, under What Argo CD may do for Argo CD’s, with what it may read and change.',
     ],
   ],
 ]
 
 const BODY = `
 <header class="head"><div class="wrap">
-  <h1>What’s new.<br><span class="dim">Every release, as it came.</span></h1>
+  <h1><span class="ph">What’s new.</span><br><span class="dim"><span class="ph">Every release,</span> <span class="ph">as it came.</span></span></h1>
   <p class="lead">Lumovi is released as one version, on your desktop and in your cluster. The desktop app updates itself; in a cluster, helm upgrade brings the same version.</p>
 </div></header>
 

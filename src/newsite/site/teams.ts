@@ -42,7 +42,7 @@ const FULL = { x: 0, y: 0, w: 1440, h: 848 }
 
 const BODY = `
 <header class="head"><div class="wrap">
-  <h1>Lumovi for your team.<br><span class="dim">One address, each person as themselves.</span></h1>
+  <h1><span class="ph">Lumovi</span> <span class="ph">for your team.</span><br><span class="dim"><span class="ph">One address,</span> <span class="ph">each person</span> <span class="ph">as themselves.</span></span></h1>
   <p class="lead">Run Lumovi in your cluster with its Helm chart, and your team opens it in a browser. Everyone signs in and works with their own RBAC. Access narrows what Lumovi lets each person do, a fleet brings every cluster to one place, and every change is on the record.</p>
   <span class="cmd">${icon('square-terminal', 16)}${HELM}</span>
   <div class="ctas"><a class="btn btn-quiet" href="${EXTERNAL.docs}">Running Lumovi in a cluster, in the docs ${icon('arrow-right', 16)}</a></div>
