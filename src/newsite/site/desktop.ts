@@ -75,7 +75,7 @@ const JOBS: Job[] = [
     id: 'problems',
     title: 'What’s wrong, as it happens.',
     dim: 'Alerts, warnings, events.',
-    text: 'Prometheus’s alerts, firing and pending, with what each says and its runbook. New warnings told while Lumovi runs, in the namespaces it watches. The cluster’s events as a list, or on a timeline.',
+    text: 'Prometheus’s alerts, firing and pending, with what each says and its runbook. Lumovi tells you of new warnings while it runs, in the namespaces it watches. The cluster’s events as a list, or on a timeline.',
     pics: [
       {
         name: 'alerts',
@@ -104,7 +104,7 @@ const JOBS: Job[] = [
     id: 'logs',
     title: 'Logs, shells, terminals.',
     dim: 'Without leaving the page.',
-    text: 'The logs of a workload’s pods, merged as they happened, with search. A shell in a container, attach to its process, or a shell on the node itself. On the desktop, terminals with kubectl already pointed at the cluster, and port forwards.',
+    text: 'The logs of a workload’s pods, merged as they happened, with search. A shell in a container or on its node, or attach to the container’s process. Only on the desktop: terminals with kubectl already pointed at the cluster, and port forwards.',
     pics: [
       {
         name: 'logs',
@@ -147,7 +147,7 @@ const JOBS: Job[] = [
     id: 'capacity',
     title: 'Capacity.',
     dim: 'What it uses, and what it should ask for.',
-    text: 'Usage over time from Prometheus, by namespace. What each workload should request, from a week of usage, with why. No metrics yet? Lumovi can install a metrics stack where there’s none.',
+    text: 'Usage over time from Prometheus, by namespace. What each workload should request, from a week of usage, with its reasons. No metrics yet? Lumovi can install a metrics stack for you.',
     pics: [
       {
         name: 'right-sizing',
@@ -189,7 +189,7 @@ const JOBS: Job[] = [
   {
     id: 'plugins',
     title: 'The tools your cluster runs.',
-    dim: '32 plugins, with pages of their own.',
+    dim: '32 plugins, each tool in its place.',
     text: 'Lumovi reads the custom resources of the tools you already run, and plugins give them their own lists and pages, failing first.',
     pics: [
       {
@@ -221,7 +221,7 @@ const JOBS: Job[] = [
 const BODY = `
 <header class="head"><div class="wrap">
   <h1>Every cluster, on your desktop.<br><span class="dim">What’s wrong first, then everything else.</span></h1>
-  <p class="lead">Lumovi on macOS, Windows and Linux reads every cluster in your kubeconfig, as kubectl does, with nothing to install in them. Lists of things with a status put the worst first, and every change shows its kubectl.</p>
+  <p class="lead">Lumovi on macOS, Windows and Linux reads every cluster in your kubeconfig, as kubectl does, with nothing to install in them. Every change shows its kubectl, and your team’s Lumovi has the same pages, in a browser.</p>
   <div class="ctas"><a class="btn btn-primary" href="${PATHS.download.file}">Download for macOS</a><a class="btn btn-quiet" href="${PATHS.teams.file}">For your whole team ${icon('arrow-right', 16)}</a></div>
   <div class="hero-pic">${pic({ name: 'pod', alt: 'Pods, failing first, with one pod’s details beside the list: its containers, their usage and state.', box: FULL, eager: true, phone: { x: 262, y: 110, h: 400 } })}</div>
   <nav class="jump" aria-label="On this page">${JOBS.map((j) => `<a href="#${j.id}">${j.title.replace(/\.$/, '')}</a>`).join('')}</nav>
