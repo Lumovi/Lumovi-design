@@ -56,7 +56,10 @@ const CATS: [string, Plugin[]][] = [
     [
       ['Cilium', 'Network policies, endpoints and nodes of the cluster’s network.'],
       ['Gateway API', 'Gateways and the routes attached to them.'],
-      ['Istio', 'Traffic routing and security.'],
+      [
+        'Istio',
+        'Virtual services, destination rules and gateways, and the mesh’s security policies.',
+      ],
       ['Linkerd', 'The mesh’s policy, and service profiles.'],
       ['Traefik', 'Its routes, and what they pass requests through.'],
     ],
@@ -107,7 +110,7 @@ const CATS: [string, Plugin[]][] = [
     'Platform',
     [
       ['Cluster API', 'The clusters this one manages, and their machines.'],
-      ['Crossplane', 'The packages that extend it.'],
+      ['Crossplane', 'Its providers, configurations and functions, and its compositions.'],
       ['KubeVirt', 'Virtual machines, their instances and migrations, and their disks.'],
     ],
   ],
@@ -145,13 +148,13 @@ const BODY = `
 
 <section class="ch"><div class="wrap split">
   <div><h2>How plugins work.</h2>
-  <ul class="checks">${check('A plugin is a file of YAML that Lumovi reads. Any code a plugin brings runs sealed off, and only after you agree.')}${check('On the desktop, install and update them from Lumovi’s Plugins page.')}${check('Lumovi’s own lists show what manages each object, and what a scanner found in it.')}${check('Anyone can write one: the repository has a template.')}</ul></div>
+  <ul class="checks">${check('A plugin is a file of YAML that Lumovi reads. Any code a plugin brings runs sealed off, and only after you agree.')}${check('They come with Lumovi: 1.24.0 brings Lumovi-plugins 1.7.0, on the desktop and on a team server. On the desktop, the Plugins page takes newer ones as they’re released, only if the plugins’ release workflow signed them.')}${check('Lumovi’s own lists show what manages each object, and what a scanner found in it.')}${check('Anyone can write one: the repository has a template.')}</ul></div>
   <div class="big rise">${pic({ name: 'custom-resource', alt: 'A cert-manager certificate, shown with Lumovi’s view of it.', box: { x: 0, y: 0, w: 1440, h: 848 }, density: '1x' })}</div>
 </div></section>
 
 <section class="end"><div class="wrap">
   <h2>Your tools, in your dashboard.</h2>
-  <p>On the desktop, they’re a click away on Lumovi’s Plugins page.</p>
+  <p>Every tool your cluster runs, in its place, on your desktop and on your team’s Lumovi.</p>
   <div class="ctas"><a class="btn btn-primary" href="${PATHS.download.file}">Download Lumovi</a><a class="btn btn-quiet" href="${PATHS.desktop.file}#plugins">In the dashboard ${icon('arrow-right', 16)}</a></div>
 </div></section>
 `
