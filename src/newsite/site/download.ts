@@ -157,7 +157,7 @@ const BODY = `
     ${never('Let an assistant do more than you can.', 'It acts as you, inside your RBAC, and Lumovi’s rules can only narrow that.')}
     ${never('Change a cluster made read-only.', 'Not a person’s change through Lumovi, and not an assistant’s, until it’s allowed again. On a team server, that holds for the whole team.')}
     ${never('Hide what it’s about to do.', 'Every change shows the kubectl that does the same, before it’s made.')}
-    ${never('Cost anything.', 'Apache 2.0, kept free by its sponsors.')}
+    ${never('Cost anything.', 'Apache 2.0, and free.')}
   </ul>
 </section>
 

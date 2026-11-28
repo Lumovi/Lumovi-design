@@ -160,7 +160,7 @@ export function footer(): string {
   <div><b>Lumovi</b>${a('desktop')}${a('teams')}${a('assistants')}${a('plugins')}${a('whats-new')}</div>
   <div><b>Help</b><a href="${EXTERNAL.docs}">Docs</a>${a('download')}${a('security')}<a href="${EXTERNAL.github}">GitHub</a></div>
   <div><b>Project</b>${a('sponsor')}${a('privacy')}<a href="${EXTERNAL.brand}">Brand</a></div>
-  <div class="fine"><span>Free and open source, kept free by its sponsors. Every screen on this site is Lumovi’s own.</span><div class="theme" role="group" aria-label="Theme"><button type="button" data-t="system" aria-pressed="true">System</button><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></div>
+  <div class="fine"><span>Free and open source. Every screen on this site is Lumovi’s own.</span><div class="theme" role="group" aria-label="Theme"><button type="button" data-t="system" aria-pressed="true">System</button><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div></div>
 </div></footer>`
 }
 
