@@ -42,21 +42,21 @@ const CSS = `
 const EARLIER: [v: string, date: string, paras: string[]][] = [
   [
     '1.23.2',
-    'October 24, 2026',
+    'October 25, 2026',
     [
       '1.23.2 has one security fix, for Lumovi on a server: where a server fetches charts from public addresses alone, it now connects only to the addresses it checked, and fetches every chart itself. A chart from a repository whose index lists no digest is refused there.',
     ],
   ],
   [
     '1.23.1',
-    'October 22, 2026',
+    'October 24, 2026',
     [
       '1.23.1 makes Lumovi for Linux start again. From 1.18.0 to 1.23.0, three to five of each version’s six Linux downloads were packed with the other architecture’s terminals, and stopped as they started. It also keeps a log you’re following at its newest line.',
     ],
   ],
   [
     '1.23.0',
-    'October 21, 2026',
+    'October 22, 2026',
     [
       '1.23.0 has two security fixes: every object’s name and namespace is checked before the cluster is asked, and an answer that isn’t the object asked for is refused; and on a server, people’s groups follow the sign-in provider, and someone it disables is signed out.',
       'It also adds a Search page, a Settings screen with keyboard shortcuts of your own, several clusters in one list, a Map of the whole cluster, Helm repositories with a chart browser and Update available, Compare with…, certificates in Secrets, quotas that show how full they are, links to what you’re looking at, tabs that move to a window of their own, and adding EKS clusters from AWS.',
@@ -74,7 +74,7 @@ const EARLIER: [v: string, date: string, paras: string[]][] = [
 const BODY = `
 <header class="head"><div class="wrap">
   <h1>What’s new.<br><span class="dim">Every release, as it came.</span></h1>
-  <p class="lead">Lumovi is released as one version, on the desktop and in the cluster. The desktop app updates itself; in a cluster, the chart’s version names the image’s.</p>
+  <p class="lead">Lumovi is released as one version, on your desktop and in your cluster. The desktop app updates itself; in a cluster, helm upgrade brings the same version.</p>
 </div></header>
 
 <div class="wrap">
