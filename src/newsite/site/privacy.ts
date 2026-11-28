@@ -60,7 +60,7 @@ const BODY = `
     <li><b>Email addresses, rewritten</b><span>An address on a page is replaced, and a script puts it back, against address harvesting.</span></li>
   </ul>
   <p>To know how many people visit, Lumovi keeps the daily totals Cloudflare counts for the domain anyway: requests, page views, approximate visitors, the countries requests come from, and the most visited pages. Nothing is added to the pages for them, and they’re kept in a private repository, for the project’s own use.</p>
-  <p>The download page asks GitHub for the latest release, from your browser, so GitHub sees that request, and the files you download come from GitHub too. If you choose a theme at the bottom of a page, your browser remembers it, and nothing else.</p>
+  <p>The download page asks GitHub for the latest release, and so does a download button when you click it, from your browser. GitHub sees those requests, and the files you download come from GitHub too. If you choose a theme at the bottom of a page, your browser remembers it, and nothing else.</p>
 
   <h2>The desktop app</h2>
   <p>It has no telemetry and no account. It connects only to these:</p>
