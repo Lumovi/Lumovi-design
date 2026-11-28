@@ -54,6 +54,7 @@ const CSS = `
 .spec dt { color: var(--ink-3); font-size: 15px; }
 .spec dd { margin: 0; font-size: 16px; }
 .last { padding: 120px 0 140px; }
+.after { text-align: center; color: var(--ink-3); font-size: 15px; margin-top: 28px; }
 
 @media (max-width: 760px) {
   .oses { grid-template-columns: 1fr; gap: 16px; margin-top: 48px; }
@@ -80,10 +81,13 @@ const SPEC: [string, string][] = [
   ['In a cluster', 'A container image and a Helm chart, for one cluster or a fleet'],
   [
     'On a phone',
-    'The team server in a phone’s browser: reads; approves, scales, restarts, cordons',
+    'Your team’s Lumovi in a phone’s browser. It reads, and approves, scales, restarts and cordons.',
   ],
   ['Kubernetes', '1.25 or later, and every custom resource it serves'],
-  ['Installs in your cluster', 'Nothing, unless you run the team server there'],
+  [
+    'Installs in your cluster',
+    'Nothing you didn’t ask for (a node shell, the metrics stack), and the team server only where you run it',
+  ],
   ['Needs', 'Nothing else: no kubectl or Helm of your own'],
   ['AI assistants', 'Any MCP client, 14 tools, as you, within your RBAC'],
   [
@@ -92,13 +96,13 @@ const SPEC: [string, string][] = [
   ],
   ['The record', 'Hash-chained: an edit or a gap shows, checked with jq and sha256sum'],
   ['Telemetry', 'None. No account, and no analytics on this site'],
-  ['Licence and price', 'Apache 2.0, free. Releases signed, with SBOMs'],
+  ['License and price', 'Apache 2.0, free. Releases signed, with SBOMs'],
 ]
 
 const BODY = `
 <header class="head"><div class="wrap">
-  <h1>Download Lumovi.<br><span class="dim">Free, for every system.</span></h1>
-  <p class="lead">The same app and the same version on macOS, Windows and Linux, and in your cluster for your team. It keeps itself up to date.</p>
+  <h1>Download Lumovi.<br><span class="dim">Free, on your desktop or in your cluster.</span></h1>
+  <p class="lead">The same app and the same version on macOS, Windows and Linux, and in your cluster for your team. The desktop app keeps itself up to date.</p>
   <p class="ver">Version ${V} · November 28, 2026 · <a href="${PATHS['whats-new'].file}">What’s new</a></p>
 </div></header>
 
@@ -114,9 +118,8 @@ const BODY = `
   </section>
   <section class="os" id="windows">
     <h2>${icon('app-window', 28)}Windows</h2>
-    <p>Windows 10 or later, on x64 or Arm. One installer puts on the one your computer needs.</p>
+    <p>Windows 10 or later, on x64 or Arm. One installer sets up the right one for your computer.</p>
     <div class="row"><a class="btn btn-primary" href="${file(`Lumovi-${V}-win.exe`)}">${icon('arrow-down', 16)}Download for Windows <small>344 MB</small></a></div>
-    <p class="tip">Lumovi brings its own kubectl and Helm. You don’t need either.</p>
   </section>
   <section class="os" id="linux">
     <h2>${icon('app-window', 28)}Linux</h2>
@@ -134,20 +137,22 @@ const BODY = `
   </section>
 </div>
 
+<p class="after">Lumovi brings Helm, and gets the kubectl each cluster needs. You don’t need either.</p>
+
 <section class="band">
-  <div class="hd2"><h2>Every file of ${V}.</h2><p>Each installer, the image and the chart is built by Lumovi’s release workflow from the release’s commit, which signs a record of it.</p></div>
+  <div class="hd2"><h2>Every file of ${V}.</h2><p>Every installer, the image and the chart are built by Lumovi’s release workflow from the release’s commit, and the workflow signs a record of each.</p></div>
   <ul class="every">
     <li><b>Checksums</b><span><a href="${file('SHA256SUMS.txt')}">SHA256SUMS.txt</a>: the SHA-256 of every installer.</span></li>
     <li><b>What it’s made of</b><span><a href="${file(`Lumovi-${V}.cdx.json`)}">Lumovi-${V}.cdx.json</a>: the software bill of materials, CycloneDX.</span></li>
     <li><b>Every file, and the notes</b><span><a href="${REL}">The release on GitHub</a>, with all of the above.</span></li>
   </ul>
-  <div class="check"><p>To check an installer was built there, with the GitHub CLI:</p><span class="cmd">${icon('square-terminal', 16)}gh attestation verify Lumovi-${V}-mac-arm64.dmg --repo Lumovi/Lumovi</span><p>The image and the chart are signed with cosign too. <a href="https://github.com/Lumovi/Lumovi/blob/main/SECURITY.md#checking-a-release">Checking a release</a> has every command.</p></div>
+  <div class="check"><p>To check that an installer was built there, with the GitHub CLI:</p><span class="cmd">${icon('square-terminal', 16)}gh attestation verify Lumovi-${V}-mac-arm64.dmg --repo Lumovi/Lumovi</span><p>The image and the chart are signed with cosign too. <a href="https://github.com/Lumovi/Lumovi/blob/main/SECURITY.md#checking-a-release">Checking a release</a> has every command.</p></div>
 </section>
 
 <section class="band">
   <div class="hd2"><h2>What Lumovi won’t do.</h2><p>Wherever it runs.</p></div>
   <ul class="never">
-    ${never('Install anything in your cluster.', 'The desktop app reads your clusters as kubectl does. The team server runs only where you put it.')}
+    ${never('Install anything you didn’t ask for in your cluster.', 'The desktop app reads your clusters as kubectl does. What it puts there, like a node shell’s pod or the metrics stack, is only what you ask for, and the team server runs only where you put it.')}
     ${never('Send anything home.', 'No account, no telemetry. This website has no analytics either.')}
     ${never('Let an assistant do more than you can.', 'It acts as you, inside your RBAC, and Lumovi’s rules can only narrow that.')}
     ${never('Change a cluster made read-only.', 'Not a person’s change through Lumovi, and not an assistant’s, until it’s allowed again. On a team server, that holds for the whole team.')}

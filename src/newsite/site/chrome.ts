@@ -80,7 +80,7 @@ h2 { font-size: clamp(34px, 4vw, 56px); }
 .split h2 { font-size: clamp(34px, 4vw, 52px); }
 .split .big { margin: 0; width: 100%; }
 .checks { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 14px; }
-.checks li { display: flex; gap: 12px; font-size: 17px; color: var(--ink-3); }
+.checks li { display: flex; align-items: flex-start; gap: 12px; font-size: 17px; color: var(--ink-3); }
 .checks li .i { flex: none; margin-top: 4px; color: var(--ink); }
 
 /* The dark room: one chapter that’s dark in both themes, a step above the page in dark. */
