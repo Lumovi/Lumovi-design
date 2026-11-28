@@ -77,7 +77,7 @@ const BODY = `
     <h1>Your clusters, clear.<br><span class="dim">Your assistants, on the record.</span></h1>
     <p class="lead">Lumovi is a Kubernetes dashboard with a built-in MCP server. It shows what’s wrong first. Your AI assistant can do the work, and by default each change waits for you. Every change is on the record.</p>
     <div class="ctas"><a class="btn btn-primary" href="${PATHS.download.file}">Download for macOS</a><a class="btn btn-quiet" href="${PATHS.teams.file}">Install in your cluster ${icon('arrow-right', 16)}</a></div>
-    <p class="note">Free and open source. Also for Windows and Linux.</p>
+    <p class="note">Free and open source, for macOS, Windows and Linux.</p>
   </div>
   <div class="stage"><div class="wrap">
     ${pic({ name: 'overview', alt: 'A cluster’s overview in Lumovi: nodes, pods, workloads and warnings, CPU and memory, and pod health by namespace.', box: { x: 0, y: 0, w: 1440, h: 848 }, eager: true, phone: { x: 262, y: 108, h: 390 } })}

@@ -69,7 +69,7 @@ const PARTS: Part[] = [
     id: 'secrets',
     title: 'Secrets stay hidden.',
     dim: 'Until someone asks.',
-    lede: 'On a Secret’s page, its keys show; its values stay hidden until someone with the right to see them asks, and the asking is recorded.',
+    lede: 'On a Secret’s page, its keys show; its values stay hidden until someone with the right to see them asks, and by default the asking is recorded.',
     body: `<ul class="checks">${check('For AI assistants, a Secret shows its values, its keys only, or nothing, namespace by namespace.')}${check('Sensitive environment values are hidden from assistants by default.')}${check('Kubeconfig credentials, tokens and keys stay in the desktop app’s main process. The app’s interface never sees them.')}</ul>
     <div class="pics">${pic({ name: 'secret', alt: 'A Secret’s keys, its values hidden until asked for.', box: { x: 0, y: 0, w: 1440, h: 848 }, density: '1x' })}</div>`,
   },

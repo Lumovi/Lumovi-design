@@ -207,7 +207,10 @@ export interface SitePage {
 
 export function site(p: SitePage): string {
   return page({
-    title: p.id === 'home' ? 'Lumovi' : `${p.title} · Lumovi`,
+    title:
+      p.id === 'home'
+        ? 'Lumovi · A Kubernetes dashboard with a built-in MCP server'
+        : `${p.title} · Lumovi`,
     css: CSS + (p.css ?? ''),
     body: `${nav(p.id)}\n<main>${p.body}</main>\n${footer()}`,
     script: SCRIPT + (p.script ?? ''),
