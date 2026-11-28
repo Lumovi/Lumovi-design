@@ -148,7 +148,7 @@ const BODY = `
 
 <section class="ch"><div class="wrap split">
   <div><h2>How plugins work.</h2>
-  <ul class="checks">${check('A plugin is a file of YAML that Lumovi reads. Any code a plugin brings runs sealed off, and only after you agree.')}${check('They come with Lumovi: 1.24.0 brings Lumovi-plugins 1.7.0, on the desktop and on a team server. On the desktop, the Plugins page takes newer ones as they’re released, only if the plugins’ release workflow signed them.')}${check('Lumovi’s own lists show what manages each object, and what a scanner found in it.')}${check('Anyone can write one: the repository has a template.')}</ul></div>
+  <ul class="checks">${check('A plugin is a file of YAML that Lumovi reads. Any code a plugin brings runs sealed off. What it may read and do is on the Plugins page, where you can turn it off, and one you install shows you that first.')}${check('They come with Lumovi: 1.24.0 brings Lumovi-plugins 1.7.0, on the desktop and on a team server. On the desktop, the Plugins page takes newer ones as they’re released, only if the plugins’ release workflow signed them.')}${check('Lumovi’s own lists show what manages each object, and what a scanner found in it.')}${check('Anyone can write one: the repository has a template.')}</ul></div>
   <div class="big rise">${pic({ name: 'custom-resource', alt: 'A cert-manager certificate, shown with Lumovi’s view of it.', box: { x: 0, y: 0, w: 1440, h: 848 }, density: '1x' })}</div>
 </div></section>
 
