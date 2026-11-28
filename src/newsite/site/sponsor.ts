@@ -31,14 +31,14 @@ const CSS = `
 const BODY = `
 <header class="head"><div class="wrap">
   <h1>Help keep Lumovi free.<br><span class="dim">Sponsor it on GitHub.</span></h1>
-  <p class="lead">Lumovi is free and open source, with no account, no telemetry and no paid edition. If it helps you or your team, sponsoring it helps keep it that way.</p>
+  <p class="lead">Lumovi is free and open source, with no account, no telemetry and no paid edition. If it's useful to you or your team, sponsoring it helps keep it that way.</p>
   <div class="ctas"><a class="btn btn-primary" href="${GH}">Sponsor on GitHub</a></div>
 </div></header>
 
 <section class="ch"><div class="wrap split">
   <div><h2>One card, in the sidebar.<br><span class="dim">For a company that sponsors.</span></h2>
-  <p style="margin-top:20px;font-size:18px;color:var(--ink-3)">Lumovi has one sponsor slot: a card at the bottom of the sidebar, in the desktop app, the team server and the fleet hub. It’s made of the sidebar’s own parts, so it reads as part of Lumovi, not as an ad. Until a sponsor’s card is there, it’s Lumovi’s own, asking for help.</p>
-  <ul class="checks">${check('A picture, one line, and a link.')}${check('It changes without a release, from one file in Lumovi/main-sponsor.')}${check('Reading it sends nothing about anyone: no cookies, no IDs.')}${check('Hidden on short windows, so the sidebar keeps its room.')}</ul></div>
+  <p style="margin-top:20px;font-size:18px;color:var(--ink-3)">Lumovi has one sponsor slot: a card at the bottom of the sidebar, in the desktop app, the team server and the fleet hub. It’s built from the sidebar’s own parts, so it looks like the rest of Lumovi. Until a sponsor’s card is there, it’s Lumovi’s own, asking for help.</p>
+  <ul class="checks">${check('A picture, one line, and a link.')}${check('It changes without a release, from one file in Lumovi/main-sponsor.')}${check('Fetching it sends nothing about anyone: no cookies, no IDs.')}${check('Hidden on short windows, so the sidebar keeps its room.')}</ul></div>
   <figure class="card-pic rise" style="margin:0 auto">${pic({ name: 'overview', alt: 'The bottom of Lumovi’s sidebar: the Sponsor label, and Lumovi’s own card, asking to help keep Lumovi free.', box: { x: 0, y: 700, w: 245, h: 150 }, phone: { x: 0, y: 700, h: 150 } })}<figcaption>Lumovi’s own card, as it is today.</figcaption></figure>
 </div></section>
 
