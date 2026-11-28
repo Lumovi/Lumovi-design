@@ -95,7 +95,7 @@ const SPEC: [string, string][] = [
     'Its kubectl shown; permissions checked first; an assistant’s waits for you by default',
   ],
   ['The record', 'Hash-chained: an edit or a gap shows, checked with jq and sha256sum'],
-  ['Telemetry', 'None. No account, and no analytics on this site'],
+  ['Telemetry', 'None, and no account'],
   ['License and price', 'Apache 2.0, free. Releases signed, with SBOMs'],
 ]
 
@@ -153,7 +153,7 @@ const BODY = `
   <div class="hd2"><h2>What Lumovi won’t do.</h2><p>Wherever it runs.</p></div>
   <ul class="never">
     ${never('Install anything you didn’t ask for in your cluster.', 'The desktop app reads your clusters as kubectl does. What it puts there, like a node shell’s pod or the metrics stack, is only what you ask for, and the team server runs only where you put it.')}
-    ${never('Send anything home.', 'No account, no telemetry. This website has no analytics either.')}
+    ${never('Send anything home.', 'No account, no telemetry.')}
     ${never('Let an assistant do more than you can.', 'It acts as you, inside your RBAC, and Lumovi’s rules can only narrow that.')}
     ${never('Change a cluster made read-only.', 'Not a person’s change through Lumovi, and not an assistant’s, until it’s allowed again. On a team server, that holds for the whole team.')}
     ${never('Hide what it’s about to do.', 'Every change shows the kubectl that does the same, before it’s made.')}

@@ -47,12 +47,20 @@ const CONN: [string, string][] = [
 const BODY = `
 <header class="head"><div class="wrap">
   <h1>Privacy.<br><span class="dim">Nothing about you, kept or sent.</span></h1>
-  <p class="lead">Lumovi has no telemetry and no accounts, and this website has no analytics.</p>
+  <p class="lead">Lumovi has no telemetry and no accounts. This website runs no analytics code; it keeps only the daily totals its host counts anyway.</p>
 </div></header>
 
 <div class="wrap"><article class="doc">
   <h2>This website</h2>
-  <p>It has no analytics and no trackers, and sets no cookies. The hosting network sets one, a bot check (__cf_bm) that expires after 30 minutes. The download page asks GitHub for the latest release, from your browser, so GitHub sees that request, and the files you download come from GitHub too. If you choose a theme at the bottom of a page, your browser remembers it, and nothing else.</p>
+  <p>Its pages run no analytics code and set no cookies of their own. Cloudflare, which serves the site, adds four things to it for now. We\u2019ve asked for all four to be turned off, and this list goes when they are:</p>
+  <ul class="conn host">
+    <li><b>A bot check\u2019s cookie</b><span>__cf_bm, kept for 30 minutes, to tell people from bots.</span></li>
+    <li><b>A bot check\u2019s script</b><span>It runs in your browser for the same reason. It comes from lumovi.dev, but isn\u2019t part of the site\u2019s own code.</span></li>
+    <li><b>Network-error reports</b><span>If a page or file fails to load, your browser may report the failure, with its address and the error, to Cloudflare. Pages that load are never reported.</span></li>
+    <li><b>Email addresses, rewritten</b><span>An address on a page is replaced, and a script puts it back, against address harvesting.</span></li>
+  </ul>
+  <p>To know how many people visit, Lumovi keeps the daily totals Cloudflare counts for the domain anyway: requests, page views, visitors, the countries they come from and the most visited pages. They\u2019re kept in a private repository.</p>
+  <p>The download page asks GitHub for the latest release, from your browser, so GitHub sees that request, and the files you download come from GitHub too. If you choose a theme at the bottom of a page, your browser remembers it, and nothing else.</p>
 
   <h2>The desktop app</h2>
   <p>It has no telemetry and no account. It connects only to these:</p>
