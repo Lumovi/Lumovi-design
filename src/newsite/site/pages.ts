@@ -1,0 +1,7 @@
+/** Every page of the new lumovi.dev (LMV-416), in the order design hands them over. */
+import { site, type SitePage } from './chrome.ts'
+import { home } from './home.ts'
+
+const PAGES: SitePage[] = [home]
+
+export const SITE = PAGES.map((p) => ({ id: p.id, name: p.title, html: () => site(p) }))

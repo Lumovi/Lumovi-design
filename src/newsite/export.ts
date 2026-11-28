@@ -8,12 +8,15 @@ import { createRequire } from 'node:module'
 import { join } from 'node:path'
 import sharp from 'sharp'
 import { shotsIn } from './shared.ts'
+import { SITE } from './site/pages.ts'
 import { SKETCHES } from './sketches.ts'
 
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
 const OUT = process.argv[2]
-const ONLY = process.argv.slice(3)
+// `--site` writes the site's pages (LMV-416) in place of the sketches (LMV-415).
+const IS_SITE = process.argv.includes('--site')
+const ONLY = process.argv.slice(3).filter((a) => a !== '--site')
 /** Lumovi's screenshots: a copy of docs/screenshots from its main. */
 const SHOTS = process.env.LUMOVI_SHOTS!
 if (!OUT || !SHOTS || !existsSync(SHOTS))
@@ -34,7 +37,7 @@ const stills: Record<string, { file: string; width: number; height: number }> = 
   ? JSON.parse(readFileSync(MANIFEST, 'utf8'))
   : {}
 const browser = await chromium.launch()
-for (const s of SKETCHES.filter((s) => !ONLY.length || ONLY.includes(s.id))) {
+for (const s of (IS_SITE ? SITE : SKETCHES).filter((s) => !ONLY.length || ONLY.includes(s.id))) {
   const html = s.html()
   writeFileSync(join(OUT, `${s.id}.html`), html)
   for (const f of shotsIn(html)) copyFileSync(join(SHOTS, f), join(OUT, 'shots', f))
