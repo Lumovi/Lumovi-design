@@ -59,7 +59,7 @@ const BODY = `
     <li><b>Network-error reports</b><span>If a page or file fails to load, your browser may report the failure, with its address and the error, to Cloudflare. Pages that load are never reported.</span></li>
     <li><b>Email addresses, rewritten</b><span>An address on a page is replaced, and a script puts it back, against address harvesting.</span></li>
   </ul>
-  <p>To know how many people visit, Lumovi keeps the daily totals Cloudflare counts for the domain anyway: requests, page views, visitors, the countries they come from and the most visited pages. They\u2019re kept in a private repository.</p>
+  <p>To know how many people visit, Lumovi keeps the daily totals Cloudflare counts for the domain anyway: requests, page views, approximate visitors, the countries requests come from, and the most visited pages. Nothing is added to the pages for them, and they’re kept in a private repository, for the project’s own use.</p>
   <p>The download page asks GitHub for the latest release, from your browser, so GitHub sees that request, and the files you download come from GitHub too. If you choose a theme at the bottom of a page, your browser remembers it, and nothing else.</p>
 
   <h2>The desktop app</h2>
