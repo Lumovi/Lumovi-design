@@ -67,7 +67,7 @@ const CSS = `
   .tile .shot { display: none; }
   .end { padding: 96px 0; }
 }
-@media (max-width: 359px) {
+@media (max-width: 374px) {
   .hero h1 { font-size: 38px; }
 }
 `

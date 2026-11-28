@@ -143,8 +143,8 @@ footer.bottom .fine { grid-column: 1 / -1; margin-top: 32px; padding-top: 24px; 
   footer.bottom .wrap > div:first-child { grid-column: 1 / -1; }
 }
 /* The narrowest phones: a heading's phrases still fit whole. */
-@media (max-width: 359px) {
-  .head h1 { font-size: 36px; }
+@media (max-width: 374px) {
+  .head h1 { font-size: min(36px, 11vw); }
 }
 `
 
